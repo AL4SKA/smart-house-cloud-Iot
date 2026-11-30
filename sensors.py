@@ -23,7 +23,7 @@ salles = {
 
 
 
-
+# thise is the function that it will be called when a message arrived from the broker to the sensor
 def on_message( client, userdata, msg):
     try:
         salle = msg.topic.split("/")[1] # we will split the message comming from the whenever we found "/" and we chose the secend element with it referse to the room

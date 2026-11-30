@@ -3,6 +3,8 @@ services:
     image: eclipse-mosquitto:2
     container_name: broker
     env_file: .env
+    ports:
+      - "1883:1883"
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
     command: sh -c "rm -f /tmp/pwfile && mosquitto_passwd -b -c /tmp/pwfile k72 hownd && chown mosquitto:mosquitto /tmp/pwfile && mosquitto -c /mosquitto/config/mosquitto.conf"
