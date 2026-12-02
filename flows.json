@@ -79,7 +79,7 @@
         "type": "mqtt in",
         "z": "f88d1ae351fa23a2",
         "name": "sensor room 3",
-        "topic": "smartenv/salle2/mesures",
+        "topic": "smartenv/salle3/mesures",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "12635b852e5a1d66",
@@ -132,8 +132,8 @@
         "type": "function",
         "z": "f88d1ae351fa23a2",
         "name": "function 1",
-        "func": "const data = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\nconst modeAuto = flow.get(\"auto_salle1\") ?? true; // Automatique par défaut\n\nlet msgVentilation = null;\n\nif (modeAuto) {\n    let commande = (data.co2 > 800 || data.temperature > 26) ? \"ON\" : \"OFF\";\n    msgVentilation = { topic: \"smartenv/salle1/ventilation\", payload: commande };\n}\nlet etat = \"normale\";\nif(data.temperatrue >= 34 || data.co2 >= 1000){\n    etat = \"critique\"\n}else if(data.temperature >= 26 || data.co2 >= 800){\n    etat = \"attention\"\n}\n\nreturn [\n    msgVentilation,                // Sortie 1 : ignorée si Mode Automatique est OFF\n    { payload: data.temperature }, // Sortie 2 : Jauge Température\n    { payload: data.humidite },    // Sortie 3 : Jauge Humidité\n    { payload: data.co2 },          // Sortie 4 : Jauge CO2\n    {payload : etat}\n  ];",
-        "outputs": 5,
+        "func": "let data;\ntry {\n    data = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\n} catch (e) {\n    node.warn(\"Invalid JSON payload: \" + e.message);\n    return null;\n}\n\nconst salle = \"salle1\"; // Change to \"salle2\" in function 2, and \"salle3\" in function 3\nconst modeAuto = flow.get(\"auto_\" + salle) ?? true;\n\nlet commande = data.ventilation || \"OFF\";\nlet msgVentilation = null;\n\nif (modeAuto) {\n    commande = (data.co2 > 800 || data.temperature > 26) ? \"ON\" : \"OFF\";\n    msgVentilation = { topic: `smartenv/${salle}/ventilation`, payload: commande };\n}\n\nlet etat = \"normale\";\nif (data.temperature >= 34 || data.co2 >= 1000) {\n    etat = \"critique\";\n} else if (data.temperature >= 26 || data.co2 >= 800) {\n    etat = \"attention\";\n}\n\n// Output 6: Save every measurement row to PostgreSQL\nconst msgMesure = {\n    params: [salle, data.temperature, data.humidite, data.co2, commande]\n};\n\n// Output 7: Save an event row only when room state changes\nconst prevEtat = flow.get(\"etat_\" + salle);\nlet msgEvent = null;\nif (prevEtat !== etat) {\n    flow.set(\"etat_\" + salle, etat);\n    msgEvent = {\n        params: [salle, `Etat ${etat.toUpperCase()} (T=${data.temperature}C, CO2=${data.co2}ppm) - Ventilation ${commande}`]\n    };\n}\n\nreturn [\n    msgVentilation,                // Output 1: Ventilation switch / MQTT\n    { payload: data.temperature }, // Output 2: Temperature gauge & chart\n    { payload: data.humidite },    // Output 3: Humidity gauge\n    { payload: data.co2 },         // Output 4: CO2 gauge\n    { payload: etat },             // Output 5: Room state text\n    msgMesure,                     // Output 6: PostgreSQL mesures\n    msgEvent                       // Output 7: PostgreSQL evenements\n];",
+        "outputs": 7,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
@@ -157,6 +157,12 @@
             ],
             [
                 "76699852d847aae0"
+            ],
+            [
+                "9354bd9f870aca80"
+            ],
+            [
+                "462418758a610d11"
             ]
         ]
     },
@@ -165,8 +171,8 @@
         "type": "function",
         "z": "f88d1ae351fa23a2",
         "name": "function 2",
-        "func": "const data = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\nconst modeAuto = flow.get(\"auto_salle2\") ?? true; // Automatique par défaut\n\nlet msgVentilation = null;\n\nif (modeAuto) {\n    let commande = (data.co2 > 800 || data.temperature > 26) ? \"ON\" : \"OFF\";\n    msgVentilation = { topic: \"smartenv/salle1/ventilation\", payload: commande };\n}\nlet etat = \"normale\";\nif(data.temperatrue >= 34 || data.co2 >= 1000){\n    etat = \"critique\"\n}else if(data.temperature >= 26 || data.co2 >= 800){\n    etat = \"attention\"\n}\n\nreturn [\n    msgVentilation,                // Sortie 1 : ignorée si Mode Automatique est OFF\n    { payload: data.temperature }, // Sortie 2 : Jauge Température\n    { payload: data.humidite },    // Sortie 3 : Jauge Humidité\n    { payload: data.co2 },          // Sortie 4 : Jauge CO2\n    {payload : etat}\n  ];",
-        "outputs": 5,
+        "func": "let data;\ntry {\n    data = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\n} catch (e) {\n    node.warn(\"Invalid JSON payload: \" + e.message);\n    return null;\n}\n\nconst salle = \"salle2\"; \nconst modeAuto = flow.get(\"auto_\" + salle) ?? true;\n\nlet commande = data.ventilation || \"OFF\";\nlet msgVentilation = null;\n\nif (modeAuto) {\n    commande = (data.co2 > 800 || data.temperature > 26) ? \"ON\" : \"OFF\";\n    msgVentilation = { topic: `smartenv/${salle}/ventilation`, payload: commande };\n}\n\nlet etat = \"normale\";\nif (data.temperature >= 34 || data.co2 >= 1000) {\n    etat = \"critique\";\n} else if (data.temperature >= 26 || data.co2 >= 800) {\n    etat = \"attention\";\n}\n\n// Output 6: Save every measurement row to PostgreSQL\nconst msgMesure = {\n    params: [salle, data.temperature, data.humidite, data.co2, commande]\n};\n\n// Output 7: Save an event row only when room state changes\nconst prevEtat = flow.get(\"etat_\" + salle);\nlet msgEvent = null;\nif (prevEtat !== etat) {\n    flow.set(\"etat_\" + salle, etat);\n    msgEvent = {\n        params: [salle, `Etat ${etat.toUpperCase()} (T=${data.temperature}C, CO2=${data.co2}ppm) - Ventilation ${commande}`]\n    };\n}\n\nreturn [\n    msgVentilation,                // Output 1: Ventilation switch / MQTT\n    { payload: data.temperature }, // Output 2: Temperature gauge & chart\n    { payload: data.humidite },    // Output 3: Humidity gauge\n    { payload: data.co2 },         // Output 4: CO2 gauge\n    { payload: etat },             // Output 5: Room state text\n    msgMesure,                     // Output 6: PostgreSQL mesures\n    msgEvent                       // Output 7: PostgreSQL evenements\n];",
+        "outputs": 7,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
@@ -176,11 +182,11 @@
         "y": 520,
         "wires": [
             [
-                "9db801a55159292c",
-                "5ed92a300f08082e"
+                "9db801a55159292c"
             ],
             [
-                "81c4460a7387d807"
+                "81c4460a7387d807",
+                "5ed92a300f08082e"
             ],
             [
                 "a18f18be15dc7c55"
@@ -190,6 +196,12 @@
             ],
             [
                 "98c510dd65f12103"
+            ],
+            [
+                "a3e256d49b2f0777"
+            ],
+            [
+                "45f5b1e7f6974900"
             ]
         ]
     },
@@ -198,8 +210,8 @@
         "type": "function",
         "z": "f88d1ae351fa23a2",
         "name": "function 3",
-        "func": "const data = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\nconst modeAuto = flow.get(\"auto_salle3\") ?? true; // Automatique par défaut\n\nlet msgVentilation = null;\n\nif (modeAuto) {\n    let commande = (data.co2 > 800 || data.temperature > 26) ? \"ON\" : \"OFF\";\n    msgVentilation = { topic: \"smartenv/salle1/ventilation\", payload: commande };\n}\nlet etat = \"normale\";\nif(data.temperatrue >= 34 || data.co2 >= 1000){\n    etat = \"critique\"\n}else if(data.temperature >= 26 || data.co2 >= 800){\n    etat = \"attention\"\n}\n\nreturn [\n    msgVentilation,                // Sortie 1 : ignorée si Mode Automatique est OFF\n    { payload: data.temperature }, // Sortie 2 : Jauge Température\n    { payload: data.humidite },    // Sortie 3 : Jauge Humidité\n    { payload: data.co2 },          // Sortie 4 : Jauge CO2\n    {payload : etat}\n  ];",
-        "outputs": 5,
+        "func": "let data;\ntry {\n    data = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\n} catch (e) {\n    node.warn(\"Invalid JSON payload: \" + e.message);\n    return null;\n}\n\nconst salle = \"salle3\"; \nconst modeAuto = flow.get(\"auto_\" + salle) ?? true;\n\nlet commande = data.ventilation || \"OFF\";\nlet msgVentilation = null;\n\nif (modeAuto) {\n    commande = (data.co2 > 800 || data.temperature > 26) ? \"ON\" : \"OFF\";\n    msgVentilation = { topic: `smartenv/${salle}/ventilation`, payload: commande };\n}\n\nlet etat = \"normale\";\nif (data.temperature >= 34 || data.co2 >= 1000) {\n    etat = \"critique\";\n} else if (data.temperature >= 26 || data.co2 >= 800) {\n    etat = \"attention\";\n}\n\n// Output 6: Save every measurement row to PostgreSQL\nconst msgMesure = {\n    params: [salle, data.temperature, data.humidite, data.co2, commande]\n};\n\n// Output 7: Save an event row only when room state changes\nconst prevEtat = flow.get(\"etat_\" + salle);\nlet msgEvent = null;\nif (prevEtat !== etat) {\n    flow.set(\"etat_\" + salle, etat);\n    msgEvent = {\n        params: [salle, `Etat ${etat.toUpperCase()} (T=${data.temperature}C, CO2=${data.co2}ppm) - Ventilation ${commande}`]\n    };\n}\n\nreturn [\n    msgVentilation,                // Output 1: Ventilation switch / MQTT\n    { payload: data.temperature }, // Output 2: Temperature gauge & chart\n    { payload: data.humidite },    // Output 3: Humidity gauge\n    { payload: data.co2 },         // Output 4: CO2 gauge\n    { payload: etat },             // Output 5: Room state text\n    msgMesure,                     // Output 6: PostgreSQL mesures\n    msgEvent                       // Output 7: PostgreSQL evenements\n];",
+        "outputs": 7,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
@@ -209,11 +221,11 @@
         "y": 1140,
         "wires": [
             [
-                "1762970ea3cba0dc",
-                "c507257169d5ed82"
+                "1762970ea3cba0dc"
             ],
             [
-                "fe6c5d32405ddcdd"
+                "fe6c5d32405ddcdd",
+                "c507257169d5ed82"
             ],
             [
                 "907d6faff63771fd"
@@ -223,6 +235,12 @@
             ],
             [
                 "c6790b2878f212b9"
+            ],
+            [
+                "aa2c4488fdc3270b"
+            ],
+            [
+                "d78c2d3a51b05883"
             ]
         ]
     },
@@ -484,7 +502,7 @@
         "type": "mqtt out",
         "z": "f88d1ae351fa23a2",
         "name": "",
-        "topic": "fsp/s5/tabibi/telemetry",
+        "topic": "fso/s5/tabibi/telemetry",
         "qos": "",
         "retain": "",
         "respTopic": "",
@@ -493,8 +511,8 @@
         "correl": "",
         "expiry": "",
         "broker": "ed56fe1fcc7ecc1f",
-        "x": 200,
-        "y": 1960,
+        "x": 560,
+        "y": 1940,
         "wires": []
     },
     {
@@ -1091,6 +1109,189 @@
         ]
     },
     {
+        "id": "9354bd9f870aca80",
+        "type": "postgresql",
+        "z": "f88d1ae351fa23a2",
+        "name": "Insert Mesures",
+        "query": "INSERT INTO mesures (salle, temperature, humidity, co2, ventilation)\nVALUES ($1 , $2 , $3  , $4 , $5);",
+        "postgreSQLConfig": "f646fa32d4f82b6f",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 840,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "462418758a610d11",
+        "type": "postgresql",
+        "z": "f88d1ae351fa23a2",
+        "name": "INSERT EVENTS",
+        "query": "INSERT INTO evenements (salle, type_event)\nVALUES ($1, $2);",
+        "postgreSQLConfig": "f646fa32d4f82b6f",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 850,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c9236e0c29332b9a",
+        "type": "inject",
+        "z": "f88d1ae351fa23a2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 90,
+        "y": 1940,
+        "wires": [
+            [
+                "943116fec64fef5b"
+            ]
+        ]
+    },
+    {
+        "id": "943116fec64fef5b",
+        "type": "function",
+        "z": "f88d1ae351fa23a2",
+        "name": "function 4",
+        "func": "// Capteur simulé : une mesure à chaque déclenchement (toutes les 5 s)\nconst temperature = Math.round((22 + Math.random() * 8) * 10) / 10;   // 22 à 30 °C\nconst humidite    = Math.round((45 + Math.random() * 25) * 10) / 10;  // 45 à 70 %\n\nmsg.payload = {\n    device_id:   \"s5-tabibi-capteur\",\n    temperature: temperature,\n    humidite:    humidite,\n    horodatage:  new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 1940,
+        "wires": [
+            [
+                "a7a4b3272d696f9a",
+                "799e434f930385a0"
+            ]
+        ]
+    },
+    {
+        "id": "6a7f400ac357cb5a",
+        "type": "inject",
+        "z": "f88d1ae351fa23a2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"device_id\":\"s5-tabibi-capteur\",\"temperature\":41.5,\"humidite\":85,\"horodatage\":\"pic-manuel\"}",
+        "payloadType": "json",
+        "x": 90,
+        "y": 2040,
+        "wires": [
+            [
+                "a7a4b3272d696f9a"
+            ]
+        ]
+    },
+    {
+        "id": "799e434f930385a0",
+        "type": "debug",
+        "z": "f88d1ae351fa23a2",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 2100,
+        "wires": []
+    },
+    {
+        "id": "a3e256d49b2f0777",
+        "type": "postgresql",
+        "z": "f88d1ae351fa23a2",
+        "name": "Insert Mesures",
+        "query": "INSERT INTO mesures (salle, temperature, humidity, co2, ventilation)\nVALUES ($1 , $2 , $3  , $4 , $5);",
+        "postgreSQLConfig": "f646fa32d4f82b6f",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1960,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "45f5b1e7f6974900",
+        "type": "postgresql",
+        "z": "f88d1ae351fa23a2",
+        "name": "INSERT EVENTS",
+        "query": "INSERT INTO evenements (salle, type_event)\nVALUES ($1, $2);",
+        "postgreSQLConfig": "f646fa32d4f82b6f",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1970,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aa2c4488fdc3270b",
+        "type": "postgresql",
+        "z": "f88d1ae351fa23a2",
+        "name": "Insert Mesures",
+        "query": "INSERT INTO mesures (salle, temperature, humidity, co2, ventilation)\nVALUES ($1 , $2 , $3  , $4 , $5);",
+        "postgreSQLConfig": "f646fa32d4f82b6f",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1480,
+        "y": 1220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d78c2d3a51b05883",
+        "type": "postgresql",
+        "z": "f88d1ae351fa23a2",
+        "name": "INSERT EVENTS",
+        "query": "INSERT INTO evenements (salle, type_event)\nVALUES ($1, $2);",
+        "postgreSQLConfig": "f646fa32d4f82b6f",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1490,
+        "y": 1260,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "12635b852e5a1d66",
         "type": "mqtt-broker",
         "name": "",
@@ -1187,6 +1388,31 @@
         "className": ""
     },
     {
+        "id": "f646fa32d4f82b6f",
+        "type": "postgreSQLConfig",
+        "name": "db first config",
+        "host": "db",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "k72",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "userFieldType": "cred",
+        "userEnv": "",
+        "passwordFieldType": "cred",
+        "passwordEnv": ""
+    },
+    {
         "id": "40d502dc644e237e",
         "type": "ui_tab",
         "name": "smart environement",
@@ -1216,11 +1442,12 @@
         "caEnv": ""
     },
     {
-        "id": "06f1613477913032",
+        "id": "d9002566949df1c7",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-dashboard": "3.6.6"
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-postgresql": "0.16.2"
         }
     }
 ]
