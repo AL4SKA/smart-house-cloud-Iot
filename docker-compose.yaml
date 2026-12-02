@@ -7,9 +7,7 @@ services:
       - "1883:1883"
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
-    command: sh -c "rm -f /tmp/pwfile && mosquitto_passwd -b -c /tmp/pwfile k72 hownd && chown mosquitto:mosquitto /tmp/pwfile && mosquitto -c /mosquitto/config/mosquitto.conf"
-
-
+    command: sh -c "rm -f /tmp/pwfile && mosquitto_passwd -b -c /tmp/pwfile $$MQTT_USER $$MQTT_PASSWORD && chown mosquitto:mosquitto /tmp/pwfile && mosquitto -c /mosquitto/config/mosquitto.conf"
 
   sensor:
     image: python:3.12-slim
@@ -20,19 +18,39 @@ services:
     depends_on:
       - broker
     restart: on-failure
-   
     command: sh -c "pip install -q paho-mqtt && python -u /app/sensors.py"
-  
-  
+
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    env_file: .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
   nodered:
     image: nodered/node-red:latest
     container_name: nodered
+    env_file: .env
     ports:
       - "1880:1880"
     volumes:
       - nodered_data:/data
     depends_on:
-      - broker
+      broker:
+        condition: service_started
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   nodered_data:
+  postgres_data:
