@@ -1,0 +1,1842 @@
+{
+    "value":  [
+                  {
+                      "id":  "f88d1ae351fa23a2",
+                      "type":  "tab",
+                      "label":  "Flow 1",
+                      "disabled":  false,
+                      "info":  ""
+                  },
+                  {
+                      "id":  "a9019b98a4e6c2b0",
+                      "type":  "group",
+                      "z":  "f88d1ae351fa23a2",
+                      "style":  {
+                                    "stroke":  "#555555",
+                                    "stroke-opacity":  "1",
+                                    "fill":  "none",
+                                    "fill-opacity":  "1",
+                                    "label":  true,
+                                    "label-position":  "nw",
+                                    "color":  "#f0f0f0"
+                                },
+                      "nodes":  [
+                                    "2282eff3772f9c84",
+                                    "f29b8ce3796fca29",
+                                    "6acf0076321c130f",
+                                    "d12c328b285912b4",
+                                    "4f8bf5236b1f516e",
+                                    "f78aaf7a538342b5",
+                                    "9925b4544e4f8547",
+                                    "0974c0b3b766acbb",
+                                    "baf946ed2d7750eb",
+                                    "efa5f1f644fd888c",
+                                    "dffb0b4c88034c1c",
+                                    "76699852d847aae0",
+                                    "6d5662916e8c3d56",
+                                    "9354bd9f870aca80",
+                                    "462418758a610d11",
+                                    "38c6ae959a153c8d",
+                                    "6cbc7d5a71ce02bc"
+                                ],
+                      "x":  54,
+                      "y":  199,
+                      "w":  1192,
+                      "h":  602
+                  },
+                  {
+                      "id":  "a2a1c438448f534a",
+                      "type":  "group",
+                      "z":  "f88d1ae351fa23a2",
+                      "style":  {
+                                    "stroke":  "#555555",
+                                    "stroke-opacity":  "1",
+                                    "fill":  "none",
+                                    "fill-opacity":  "1",
+                                    "label":  true,
+                                    "label-position":  "nw",
+                                    "color":  "#f0f0f0"
+                                },
+                      "nodes":  [
+                                    "769581f91211b380",
+                                    "2e9dfc0100f09254",
+                                    "34a6f9f4b8405e35",
+                                    "f6a46f5361cbe549",
+                                    "37117c7c3305944a",
+                                    "9d6b5af7700c6c9b",
+                                    "8b2dbf7a1daf84d3",
+                                    "1762970ea3cba0dc",
+                                    "2cae8a850e2d827e",
+                                    "fe6c5d32405ddcdd",
+                                    "907d6faff63771fd",
+                                    "f0059d22b29e824c",
+                                    "c6790b2878f212b9",
+                                    "c507257169d5ed82",
+                                    "aa2c4488fdc3270b",
+                                    "d78c2d3a51b05883",
+                                    "8b0c043d73e60875"
+                                ],
+                      "x":  54,
+                      "y":  879,
+                      "w":  1152,
+                      "h":  682
+                  },
+                  {
+                      "id":  "afe21ea5a8476b85",
+                      "type":  "group",
+                      "z":  "f88d1ae351fa23a2",
+                      "style":  {
+                                    "stroke":  "#555555",
+                                    "stroke-opacity":  "1",
+                                    "fill":  "none",
+                                    "fill-opacity":  "1",
+                                    "label":  true,
+                                    "label-position":  "nw",
+                                    "color":  "#f0f0f0"
+                                },
+                      "nodes":  [
+                                    "253671d20a093ea8",
+                                    "5f1a14985acae7a0",
+                                    "1944469a00b45256",
+                                    "0cc3b29095e386f5",
+                                    "4ea225116b1cdb22",
+                                    "caef12140ce59e28",
+                                    "3ec84b32b2790b32",
+                                    "9db801a55159292c",
+                                    "1bc019ce1446dd4d",
+                                    "81c4460a7387d807",
+                                    "a18f18be15dc7c55",
+                                    "98c510dd65f12103",
+                                    "5ed92a300f08082e",
+                                    "a3e256d49b2f0777",
+                                    "45f5b1e7f6974900",
+                                    "f02761028c80ce37",
+                                    "a925d5dbb905ce31"
+                                ],
+                      "x":  1374,
+                      "y":  219,
+                      "w":  1192,
+                      "h":  642
+                  },
+                  {
+                      "id":  "c443d0cfd9a0fa2a",
+                      "type":  "comment",
+                      "z":  "f88d1ae351fa23a2",
+                      "name":  "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+                      "info":  "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+                      "x":  350,
+                      "y":  80,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "2282eff3772f9c84",
+                      "type":  "mqtt in",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "sensore room 1",
+                      "topic":  "smartenv/salle1/mesures",
+                      "qos":  "2",
+                      "datatype":  "auto-detect",
+                      "broker":  "12635b852e5a1d66",
+                      "nl":  false,
+                      "rap":  true,
+                      "rh":  0,
+                      "inputs":  0,
+                      "x":  180,
+                      "y":  500,
+                      "wires":  [
+                                    [
+                                        "f29b8ce3796fca29"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "f29b8ce3796fca29",
+                      "type":  "json",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "property":  "payload",
+                      "action":  "",
+                      "pretty":  false,
+                      "x":  350,
+                      "y":  500,
+                      "wires":  [
+                                    [
+                                        "6acf0076321c130f"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "6acf0076321c130f",
+                      "type":  "function",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "function 1",
+                      "func":  "let data;\n\ntry {\n    data = typeof msg.payload === \"string\"\n        ? JSON.parse(msg.payload)\n        : msg.payload;\n} catch (e) {\n    node.warn(\"Invalid JSON payload: \" + e.message);\n    return null;\n}\n\nconst salle = \"salle1\";\n\n// Validate measurements\nif (\n    !data ||\n    typeof data !== \"object\" ||\n    Array.isArray(data) ||\n    data.id !== `capteur_${salle}` ||\n    typeof data.timestamp !== \"string\" ||\n    !Number.isFinite(Date.parse(data.timestamp)) ||\n    !Number.isFinite(data.temperature) ||\n    !Number.isFinite(data.humidite) ||\n    !Number.isFinite(data.co2) ||\n    data.humidite \u003c 0 ||\n    data.humidite \u003e 100 ||\n    data.co2 \u003c 0 ||\n    ![\"ON\", \"OFF\"].includes(data.ventilation)\n) {\n    node.warn(\"Invalid measurement received from \" + salle);\n    return null;\n}\n\n// Ventilation control\nconst modeAuto = flow.get(\"auto_\" + salle) ?? true;\n\nlet commande = data.ventilation;\nlet msgVentilation = null;\n\nif (modeAuto) {\n    commande = (data.co2 \u003e 800 || data.temperature \u003e 26)\n        ? \"ON\"\n        : \"OFF\";\n\n    msgVentilation = {\n        topic: `smartenv/${salle}/ventilation`,\n        payload: commande\n    };\n}\n\n// Room state\nlet etat = \"normale ðŸŸ¢\";\n\nif (data.temperature \u003e= 34 || data.co2 \u003e= 1000) {\n    etat = \"critique â™¨ï¸\";\n} else if (data.temperature \u003e= 26 || data.co2 \u003e= 800) {\n    etat = \"attention âš ï¸\";\n}\n\n// Store measurements\nconst msgMesure = {\n    params: [\n        salle,\n        data.temperature,\n        data.humidite,\n        data.co2,\n        commande\n    ]\n};\n\n// Store events only when the room state changes\nconst prevEtat = flow.get(\"etat_\" + salle);\nlet msgEvent = null;\n\nif (prevEtat !== etat) {\n    flow.set(\"etat_\" + salle, etat);\n\n    msgEvent = {\n        params: [\n            salle,\n            `Etat ${etat.toUpperCase()} (T=${data.temperature}C, CO2=${data.co2}ppm) - Ventilation ${commande}`\n        ]\n    };\n}\n\nreturn [\n    msgVentilation,\n    { payload: data.temperature },\n    { payload: data.humidite },\n    { payload: data.co2 },\n    { payload: etat },\n    msgMesure,\n    msgEvent\n];",
+                      "outputs":  7,
+                      "timeout":  0,
+                      "noerr":  0,
+                      "initialize":  "",
+                      "finalize":  "",
+                      "libs":  [
+
+                               ],
+                      "x":  520,
+                      "y":  500,
+                      "wires":  [
+                                    [
+                                        "baf946ed2d7750eb"
+                                    ],
+                                    [
+                                        "4f8bf5236b1f516e",
+                                        "6d5662916e8c3d56"
+                                    ],
+                                    [
+                                        "f78aaf7a538342b5",
+                                        "6cbc7d5a71ce02bc"
+                                    ],
+                                    [
+                                        "9925b4544e4f8547",
+                                        "38c6ae959a153c8d"
+                                    ],
+                                    [
+                                        "76699852d847aae0"
+                                    ],
+                                    [
+                                        "9354bd9f870aca80"
+                                    ],
+                                    [
+                                        "462418758a610d11"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "d12c328b285912b4",
+                      "type":  "mqtt out",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "venlation 1",
+                      "topic":  "smartenv/salle1/ventilation",
+                      "qos":  "2",
+                      "retain":  "",
+                      "respTopic":  "",
+                      "contentType":  "",
+                      "userProps":  "",
+                      "correl":  "",
+                      "expiry":  "",
+                      "broker":  "12635b852e5a1d66",
+                      "x":  850,
+                      "y":  240,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "4f8bf5236b1f516e",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  7,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "donut",
+                      "title":  "temperature",
+                      "label":  "Â°C",
+                      "format":  "{{value}}",
+                      "min":  0,
+                      "max":  "50",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  830,
+                      "y":  540,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "f78aaf7a538342b5",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  1,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "wave",
+                      "title":  "Humidite",
+                      "label":  "%",
+                      "format":  "{{value}}",
+                      "min":  0,
+                      "max":  "100",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  820,
+                      "y":  580,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "9925b4544e4f8547",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  8,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "donut",
+                      "title":  "CO2",
+                      "label":  "ppm",
+                      "format":  "{{value}}",
+                      "min":  "400",
+                      "max":  "2000",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  810,
+                      "y":  620,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "0974c0b3b766acbb",
+                      "type":  "ui_text",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "group":  "90a33498888d6482",
+                      "order":  11,
+                      "width":  0,
+                      "height":  0,
+                      "name":  "",
+                      "label":  "Etas de ventilation",
+                      "format":  "{{msg.payload}}",
+                      "layout":  "row-spread",
+                      "className":  "",
+                      "style":  false,
+                      "font":  "",
+                      "fontSize":  16,
+                      "color":  "#000000",
+                      "x":  850,
+                      "y":  340,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "baf946ed2d7750eb",
+                      "type":  "ui_switch",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "label":  "forcage de  ventilation ",
+                      "tooltip":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  10,
+                      "width":  0,
+                      "height":  0,
+                      "passthru":  true,
+                      "decouple":  "false",
+                      "topic":  "smartenv/salle1/ventilation",
+                      "topicType":  "msg",
+                      "style":  "",
+                      "onvalue":  "ON",
+                      "onvalueType":  "str",
+                      "onicon":  "",
+                      "oncolor":  "",
+                      "offvalue":  "OFF",
+                      "offvalueType":  "str",
+                      "officon":  "",
+                      "offcolor":  "",
+                      "animate":  false,
+                      "className":  "",
+                      "x":  640,
+                      "y":  240,
+                      "wires":  [
+                                    [
+                                        "d12c328b285912b4",
+                                        "0974c0b3b766acbb"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "efa5f1f644fd888c",
+                      "type":  "ui_switch",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "label":  "MODE AUTO",
+                      "tooltip":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  12,
+                      "width":  0,
+                      "height":  0,
+                      "passthru":  true,
+                      "decouple":  "false",
+                      "topic":  "topic",
+                      "topicType":  "msg",
+                      "style":  "",
+                      "onvalue":  "true",
+                      "onvalueType":  "bool",
+                      "onicon":  "",
+                      "oncolor":  "",
+                      "offvalue":  "false",
+                      "offvalueType":  "bool",
+                      "officon":  "",
+                      "offcolor":  "",
+                      "animate":  false,
+                      "className":  "",
+                      "x":  160,
+                      "y":  260,
+                      "wires":  [
+                                    [
+                                        "dffb0b4c88034c1c"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "dffb0b4c88034c1c",
+                      "type":  "change",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "save auto mode",
+                      "rules":  [
+                                    {
+                                        "t":  "set",
+                                        "p":  "auto_salle1",
+                                        "pt":  "flow",
+                                        "to":  "payload",
+                                        "tot":  "msg"
+                                    }
+                                ],
+                      "action":  "",
+                      "property":  "",
+                      "from":  "",
+                      "to":  "",
+                      "reg":  false,
+                      "x":  380,
+                      "y":  320,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "76699852d847aae0",
+                      "type":  "ui_text",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "group":  "90a33498888d6482",
+                      "order":  9,
+                      "width":  0,
+                      "height":  0,
+                      "name":  "",
+                      "label":  "ETAT DE CHAMBRE :",
+                      "format":  "{{msg.payload}}",
+                      "layout":  "row-spread",
+                      "className":  "",
+                      "style":  false,
+                      "font":  "",
+                      "fontSize":  16,
+                      "color":  "#000000",
+                      "x":  860,
+                      "y":  660,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "6d5662916e8c3d56",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  13,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "temperature",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "40",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#ff7f0e",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  1150,
+                      "y":  340,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "9354bd9f870aca80",
+                      "type":  "postgresql",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "Insert Mesures",
+                      "query":  "INSERT INTO mesures (salle, temperature, humidity, co2, ventilation)\nVALUES ($1 , $2 , $3  , $4 , $5);",
+                      "postgreSQLConfig":  "f646fa32d4f82b6f",
+                      "split":  false,
+                      "rowsPerMsg":  1,
+                      "outputs":  1,
+                      "x":  840,
+                      "y":  700,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "462418758a610d11",
+                      "type":  "postgresql",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "INSERT EVENTS",
+                      "query":  "INSERT INTO evenements (salle, type_event)\nVALUES ($1, $2);",
+                      "postgreSQLConfig":  "f646fa32d4f82b6f",
+                      "split":  false,
+                      "rowsPerMsg":  1,
+                      "outputs":  1,
+                      "x":  850,
+                      "y":  760,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "38c6ae959a153c8d",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  14,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "CO2",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "1300",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#ff7f0e",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  1130,
+                      "y":  420,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "6cbc7d5a71ce02bc",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a9019b98a4e6c2b0",
+                      "name":  "",
+                      "group":  "90a33498888d6482",
+                      "order":  15,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "humitide",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "100",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#ff7f0e",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  1140,
+                      "y":  380,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "253671d20a093ea8",
+                      "type":  "mqtt in",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "sensor room 2",
+                      "topic":  "smartenv/salle2/mesures",
+                      "qos":  "2",
+                      "datatype":  "auto-detect",
+                      "broker":  "12635b852e5a1d66",
+                      "nl":  false,
+                      "rap":  true,
+                      "rh":  0,
+                      "inputs":  0,
+                      "x":  1510,
+                      "y":  520,
+                      "wires":  [
+                                    [
+                                        "1944469a00b45256"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "1944469a00b45256",
+                      "type":  "json",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "property":  "payload",
+                      "action":  "",
+                      "pretty":  false,
+                      "x":  1670,
+                      "y":  520,
+                      "wires":  [
+                                    [
+                                        "0cc3b29095e386f5"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "0cc3b29095e386f5",
+                      "type":  "function",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "function 2",
+                      "func":  "let data;\n\ntry {\n    data = typeof msg.payload === \"string\"\n        ? JSON.parse(msg.payload)\n        : msg.payload;\n} catch (e) {\n    node.warn(\"Invalid JSON payload: \" + e.message);\n    return null;\n}\n\nconst salle = \"salle2\";\n\n// Validate measurements\nif (\n    !data ||\n    typeof data !== \"object\" ||\n    Array.isArray(data) ||\n    data.id !== `capteur_${salle}` ||\n    typeof data.timestamp !== \"string\" ||\n    !Number.isFinite(Date.parse(data.timestamp)) ||\n    !Number.isFinite(data.temperature) ||\n    !Number.isFinite(data.humidite) ||\n    !Number.isFinite(data.co2) ||\n    data.humidite \u003c 0 ||\n    data.humidite \u003e 100 ||\n    data.co2 \u003c 0 ||\n    ![\"ON\", \"OFF\"].includes(data.ventilation)\n) {\n    node.warn(\"Invalid measurement received from \" + salle);\n    return null;\n}\n\n// Ventilation control\nconst modeAuto = flow.get(\"auto_\" + salle) ?? true;\n\nlet commande = data.ventilation;\nlet msgVentilation = null;\n\nif (modeAuto) {\n    commande = (data.co2 \u003e 800 || data.temperature \u003e 26)\n        ? \"ON\"\n        : \"OFF\";\n\n    msgVentilation = {\n        topic: `smartenv/${salle}/ventilation`,\n        payload: commande\n    };\n}\n\n// Room state\nlet etat = \"normale ðŸŸ¢\";\n\nif (data.temperature \u003e= 34 || data.co2 \u003e= 1000) {\n    etat = \"critique â™¨ï¸\";\n} else if (data.temperature \u003e= 26 || data.co2 \u003e= 800) {\n    etat = \"attention âš ï¸\";\n}\n\n// Store measurements\nconst msgMesure = {\n    params: [\n        salle,\n        data.temperature,\n        data.humidite,\n        data.co2,\n        commande\n    ]\n};\n\n// Store events only when the room state changes\nconst prevEtat = flow.get(\"etat_\" + salle);\nlet msgEvent = null;\n\nif (prevEtat !== etat) {\n    flow.set(\"etat_\" + salle, etat);\n\n    msgEvent = {\n        params: [\n            salle,\n            `Etat ${etat.toUpperCase()} (T=${data.temperature}C, CO2=${data.co2}ppm) - Ventilation ${commande}`\n        ]\n    };\n}\n\nreturn [\n    msgVentilation,\n    { payload: data.temperature },\n    { payload: data.humidite },\n    { payload: data.co2 },\n    { payload: etat },\n    msgMesure,\n    msgEvent\n];",
+                      "outputs":  7,
+                      "timeout":  0,
+                      "noerr":  0,
+                      "initialize":  "",
+                      "finalize":  "",
+                      "libs":  [
+
+                               ],
+                      "x":  1840,
+                      "y":  520,
+                      "wires":  [
+                                    [
+                                        "9db801a55159292c"
+                                    ],
+                                    [
+                                        "81c4460a7387d807",
+                                        "5ed92a300f08082e"
+                                    ],
+                                    [
+                                        "a18f18be15dc7c55",
+                                        "a925d5dbb905ce31"
+                                    ],
+                                    [
+                                        "5f1a14985acae7a0",
+                                        "f02761028c80ce37"
+                                    ],
+                                    [
+                                        "98c510dd65f12103"
+                                    ],
+                                    [
+                                        "a3e256d49b2f0777"
+                                    ],
+                                    [
+                                        "45f5b1e7f6974900"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "4ea225116b1cdb22",
+                      "type":  "mqtt out",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "ventilation 2",
+                      "topic":  "smartenv/salle2/ventilation",
+                      "qos":  "2",
+                      "retain":  "",
+                      "respTopic":  "",
+                      "contentType":  "",
+                      "userProps":  "",
+                      "correl":  "",
+                      "expiry":  "",
+                      "broker":  "12635b852e5a1d66",
+                      "x":  2170,
+                      "y":  260,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "caef12140ce59e28",
+                      "type":  "ui_switch",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "label":  "MODE AUTO :",
+                      "tooltip":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  7,
+                      "width":  0,
+                      "height":  0,
+                      "passthru":  true,
+                      "decouple":  "false",
+                      "topic":  "topic",
+                      "topicType":  "msg",
+                      "style":  "",
+                      "onvalue":  "true",
+                      "onvalueType":  "bool",
+                      "onicon":  "",
+                      "oncolor":  "",
+                      "offvalue":  "false",
+                      "offvalueType":  "bool",
+                      "officon":  "",
+                      "offcolor":  "",
+                      "animate":  false,
+                      "className":  "",
+                      "x":  1480,
+                      "y":  320,
+                      "wires":  [
+                                    [
+                                        "3ec84b32b2790b32"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "3ec84b32b2790b32",
+                      "type":  "change",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "save-auto-mode",
+                      "rules":  [
+                                    {
+                                        "t":  "set",
+                                        "p":  "auto_salle2",
+                                        "pt":  "flow",
+                                        "to":  "payload",
+                                        "tot":  "msg"
+                                    }
+                                ],
+                      "action":  "",
+                      "property":  "",
+                      "from":  "",
+                      "to":  "",
+                      "reg":  false,
+                      "x":  1700,
+                      "y":  380,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "9db801a55159292c",
+                      "type":  "ui_switch",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "label":  "forcage de ventilation",
+                      "tooltip":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  5,
+                      "width":  0,
+                      "height":  0,
+                      "passthru":  true,
+                      "decouple":  "false",
+                      "topic":  "smartenv/salle2/ventilation",
+                      "topicType":  "msg",
+                      "style":  "",
+                      "onvalue":  "ON",
+                      "onvalueType":  "str",
+                      "onicon":  "",
+                      "oncolor":  "",
+                      "offvalue":  "OFF",
+                      "offvalueType":  "str",
+                      "officon":  "",
+                      "offcolor":  "",
+                      "animate":  false,
+                      "className":  "",
+                      "x":  1960,
+                      "y":  260,
+                      "wires":  [
+                                    [
+                                        "4ea225116b1cdb22",
+                                        "1bc019ce1446dd4d"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "1bc019ce1446dd4d",
+                      "type":  "ui_text",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  6,
+                      "width":  0,
+                      "height":  0,
+                      "name":  "",
+                      "label":  "Etas de ventilation",
+                      "format":  "{{msg.payload}}",
+                      "layout":  "row-spread",
+                      "className":  "",
+                      "style":  false,
+                      "font":  "",
+                      "fontSize":  16,
+                      "color":  "#000000",
+                      "x":  2170,
+                      "y":  340,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "81c4460a7387d807",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  2,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "donut",
+                      "title":  "temperature",
+                      "label":  "Â°C",
+                      "format":  "{{value}}",
+                      "min":  0,
+                      "max":  "50",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  2150,
+                      "y":  540,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "a18f18be15dc7c55",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  1,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "wave",
+                      "title":  "Humidite",
+                      "label":  "%",
+                      "format":  "{{value}}",
+                      "min":  0,
+                      "max":  "100",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  2140,
+                      "y":  600,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "5f1a14985acae7a0",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  3,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "donut",
+                      "title":  "CO2",
+                      "label":  "ppm",
+                      "format":  "{{value}}",
+                      "min":  "400",
+                      "max":  "2000",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  2130,
+                      "y":  660,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "98c510dd65f12103",
+                      "type":  "ui_text",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  4,
+                      "width":  0,
+                      "height":  0,
+                      "name":  "",
+                      "label":  "ETAT DE CHAMBRE :",
+                      "format":  "{{msg.payload}}",
+                      "layout":  "row-spread",
+                      "className":  "",
+                      "style":  false,
+                      "font":  "",
+                      "fontSize":  16,
+                      "color":  "#000000",
+                      "x":  2180,
+                      "y":  700,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "5ed92a300f08082e",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  8,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "temperature",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "40",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#bb5b07",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  2470,
+                      "y":  340,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "a3e256d49b2f0777",
+                      "type":  "postgresql",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "Insert Mesures",
+                      "query":  "INSERT INTO mesures (salle, temperature, humidity, co2, ventilation)\nVALUES ($1 , $2 , $3  , $4 , $5);",
+                      "postgreSQLConfig":  "f646fa32d4f82b6f",
+                      "split":  false,
+                      "rowsPerMsg":  1,
+                      "outputs":  1,
+                      "x":  2160,
+                      "y":  760,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "45f5b1e7f6974900",
+                      "type":  "postgresql",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "INSERT EVENTS",
+                      "query":  "INSERT INTO evenements (salle, type_event)\nVALUES ($1, $2);",
+                      "postgreSQLConfig":  "f646fa32d4f82b6f",
+                      "split":  false,
+                      "rowsPerMsg":  1,
+                      "outputs":  1,
+                      "x":  2170,
+                      "y":  820,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "f02761028c80ce37",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  9,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "co2",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "1400",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#bb5b07",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  2470,
+                      "y":  400,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "a925d5dbb905ce31",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "afe21ea5a8476b85",
+                      "name":  "",
+                      "group":  "f2ecc442562c94c7",
+                      "order":  10,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "humidite",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "100",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#bb5b07",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  2480,
+                      "y":  460,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "34a6f9f4b8405e35",
+                      "type":  "mqtt in",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "sensor room 3",
+                      "topic":  "smartenv/salle3/mesures",
+                      "qos":  "2",
+                      "datatype":  "auto-detect",
+                      "broker":  "12635b852e5a1d66",
+                      "nl":  false,
+                      "rap":  true,
+                      "rh":  0,
+                      "inputs":  0,
+                      "x":  190,
+                      "y":  1200,
+                      "wires":  [
+                                    [
+                                        "f6a46f5361cbe549"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "f6a46f5361cbe549",
+                      "type":  "json",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "property":  "payload",
+                      "action":  "",
+                      "pretty":  false,
+                      "x":  410,
+                      "y":  1200,
+                      "wires":  [
+                                    [
+                                        "37117c7c3305944a"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "37117c7c3305944a",
+                      "type":  "function",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "function 3",
+                      "func":  "let data;\n\ntry {\n    data = typeof msg.payload === \"string\"\n        ? JSON.parse(msg.payload)\n        : msg.payload;\n} catch (e) {\n    node.warn(\"Invalid JSON payload: \" + e.message);\n    return null;\n}\n\nconst salle = \"salle3\";\n\n// Validate measurements\nif (\n    !data ||\n    typeof data !== \"object\" ||\n    Array.isArray(data) ||\n    data.id !== `capteur_${salle}` ||\n    typeof data.timestamp !== \"string\" ||\n    !Number.isFinite(Date.parse(data.timestamp)) ||\n    !Number.isFinite(data.temperature) ||\n    !Number.isFinite(data.humidite) ||\n    !Number.isFinite(data.co2) ||\n    data.humidite \u003c 0 ||\n    data.humidite \u003e 100 ||\n    data.co2 \u003c 0 ||\n    ![\"ON\", \"OFF\"].includes(data.ventilation)\n) {\n    node.warn(\"Invalid measurement received from \" + salle);\n    return null;\n}\n\n// Ventilation control\nconst modeAuto = flow.get(\"auto_\" + salle) ?? true;\n\nlet commande = data.ventilation;\nlet msgVentilation = null;\n\nif (modeAuto) {\n    commande = (data.co2 \u003e 800 || data.temperature \u003e 26)\n        ? \"ON\"\n        : \"OFF\";\n\n    msgVentilation = {\n        topic: `smartenv/${salle}/ventilation`,\n        payload: commande\n    };\n}\n\n// Room state\nlet etat = \"normale ðŸŸ¢\";\n\nif (data.temperature \u003e= 34 || data.co2 \u003e= 1000) {\n    etat = \"critique â™¨ï¸\";\n} else if (data.temperature \u003e= 26 || data.co2 \u003e= 800) {\n    etat = \"attention âš ï¸\";\n}\n\n// Store measurements\nconst msgMesure = {\n    params: [\n        salle,\n        data.temperature,\n        data.humidite,\n        data.co2,\n        commande\n    ]\n};\n\n// Store events only when the room state changes\nconst prevEtat = flow.get(\"etat_\" + salle);\nlet msgEvent = null;\n\nif (prevEtat !== etat) {\n    flow.set(\"etat_\" + salle, etat);\n\n    msgEvent = {\n        params: [\n            salle,\n            `Etat ${etat.toUpperCase()} (T=${data.temperature}C, CO2=${data.co2}ppm) - Ventilation ${commande}`\n        ]\n    };\n}\n\nreturn [\n    msgVentilation,\n    { payload: data.temperature },\n    { payload: data.humidite },\n    { payload: data.co2 },\n    { payload: etat },\n    msgMesure,\n    msgEvent\n];",
+                      "outputs":  7,
+                      "timeout":  0,
+                      "noerr":  0,
+                      "initialize":  "",
+                      "finalize":  "",
+                      "libs":  [
+
+                               ],
+                      "x":  580,
+                      "y":  1200,
+                      "wires":  [
+                                    [
+                                        "1762970ea3cba0dc"
+                                    ],
+                                    [
+                                        "fe6c5d32405ddcdd",
+                                        "c507257169d5ed82"
+                                    ],
+                                    [
+                                        "907d6faff63771fd",
+                                        "8b0c043d73e60875"
+                                    ],
+                                    [
+                                        "f0059d22b29e824c",
+                                        "2e9dfc0100f09254"
+                                    ],
+                                    [
+                                        "c6790b2878f212b9"
+                                    ],
+                                    [
+                                        "aa2c4488fdc3270b"
+                                    ],
+                                    [
+                                        "d78c2d3a51b05883"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "9d6b5af7700c6c9b",
+                      "type":  "mqtt out",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "ventilation 3",
+                      "topic":  "smartenv/salle3/ventilation",
+                      "qos":  "2",
+                      "retain":  "",
+                      "respTopic":  "",
+                      "contentType":  "",
+                      "userProps":  "",
+                      "correl":  "",
+                      "expiry":  "",
+                      "broker":  "12635b852e5a1d66",
+                      "x":  890,
+                      "y":  960,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "8b2dbf7a1daf84d3",
+                      "type":  "ui_switch",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "label":  "MODE AUTO :",
+                      "tooltip":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  7,
+                      "width":  0,
+                      "height":  0,
+                      "passthru":  true,
+                      "decouple":  "false",
+                      "topic":  "topic",
+                      "topicType":  "msg",
+                      "style":  "",
+                      "onvalue":  "true",
+                      "onvalueType":  "bool",
+                      "onicon":  "",
+                      "oncolor":  "",
+                      "offvalue":  "false",
+                      "offvalueType":  "bool",
+                      "officon":  "",
+                      "offcolor":  "",
+                      "animate":  false,
+                      "className":  "",
+                      "x":  160,
+                      "y":  920,
+                      "wires":  [
+                                    [
+                                        "769581f91211b380"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "769581f91211b380",
+                      "type":  "change",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "save-auto-mode",
+                      "rules":  [
+                                    {
+                                        "t":  "set",
+                                        "p":  "auto_salle3",
+                                        "pt":  "flow",
+                                        "to":  "payload",
+                                        "tot":  "msg"
+                                    }
+                                ],
+                      "action":  "",
+                      "property":  "",
+                      "from":  "",
+                      "to":  "",
+                      "reg":  false,
+                      "x":  380,
+                      "y":  980,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "1762970ea3cba0dc",
+                      "type":  "ui_switch",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "label":  "forcage de ventilation",
+                      "tooltip":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  5,
+                      "width":  0,
+                      "height":  0,
+                      "passthru":  true,
+                      "decouple":  "false",
+                      "topic":  "smartenv/salle3/ventilation",
+                      "topicType":  "msg",
+                      "style":  "",
+                      "onvalue":  "ON",
+                      "onvalueType":  "str",
+                      "onicon":  "",
+                      "oncolor":  "",
+                      "offvalue":  "OFF",
+                      "offvalueType":  "str",
+                      "officon":  "",
+                      "offcolor":  "",
+                      "animate":  true,
+                      "className":  "",
+                      "x":  680,
+                      "y":  960,
+                      "wires":  [
+                                    [
+                                        "9d6b5af7700c6c9b",
+                                        "2cae8a850e2d827e"
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "2cae8a850e2d827e",
+                      "type":  "ui_text",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  6,
+                      "width":  0,
+                      "height":  0,
+                      "name":  "",
+                      "label":  "Etas de ventilation",
+                      "format":  "{{msg.payload}}",
+                      "layout":  "row-spread",
+                      "className":  "",
+                      "style":  false,
+                      "font":  "",
+                      "fontSize":  16,
+                      "color":  "#000000",
+                      "x":  910,
+                      "y":  1020,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "fe6c5d32405ddcdd",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  2,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "donut",
+                      "title":  "temperature",
+                      "label":  "Â°C",
+                      "format":  "{{value}}",
+                      "min":  0,
+                      "max":  "50",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#bd0000"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  890,
+                      "y":  1300,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "907d6faff63771fd",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  1,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "wave",
+                      "title":  "HUMIDITE",
+                      "label":  "%",
+                      "format":  "{{value}}",
+                      "min":  0,
+                      "max":  "100",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ff0000"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  890,
+                      "y":  1340,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "f0059d22b29e824c",
+                      "type":  "ui_gauge",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  3,
+                      "width":  0,
+                      "height":  0,
+                      "gtype":  "donut",
+                      "title":  "CO2",
+                      "label":  "ppm",
+                      "format":  "{{value}}",
+                      "min":  "400",
+                      "max":  "2000",
+                      "colors":  [
+                                     "#00b500",
+                                     "#e6e600",
+                                     "#ca3838"
+                                 ],
+                      "seg1":  "",
+                      "seg2":  "",
+                      "diff":  false,
+                      "className":  "",
+                      "x":  870,
+                      "y":  1380,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "c6790b2878f212b9",
+                      "type":  "ui_text",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  4,
+                      "width":  0,
+                      "height":  0,
+                      "name":  "",
+                      "label":  "ETAT DE CHAMBRE :",
+                      "format":  "{{msg.payload}}",
+                      "layout":  "row-spread",
+                      "className":  "",
+                      "style":  false,
+                      "font":  "Times New Roman,Times,serif",
+                      "fontSize":  16,
+                      "color":  "#1e9436",
+                      "x":  920,
+                      "y":  1420,
+                      "wires":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "c507257169d5ed82",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  8,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "TEMPERATURE",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "40",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#bb5b07",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  1090,
+                      "y":  1060,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "aa2c4488fdc3270b",
+                      "type":  "postgresql",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "Insert Mesures",
+                      "query":  "INSERT INTO mesures (salle, temperature, humidity, co2, ventilation)\nVALUES ($1 , $2 , $3  , $4 , $5);",
+                      "postgreSQLConfig":  "f646fa32d4f82b6f",
+                      "split":  false,
+                      "rowsPerMsg":  1,
+                      "outputs":  1,
+                      "x":  900,
+                      "y":  1460,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "d78c2d3a51b05883",
+                      "type":  "postgresql",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "INSERT EVENTS",
+                      "query":  "INSERT INTO evenements (salle, type_event)\nVALUES ($1, $2);",
+                      "postgreSQLConfig":  "f646fa32d4f82b6f",
+                      "split":  false,
+                      "rowsPerMsg":  1,
+                      "outputs":  1,
+                      "x":  910,
+                      "y":  1520,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "8b0c043d73e60875",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  10,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "humidite",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "100",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#bb5b07",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  1060,
+                      "y":  1100,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "2e9dfc0100f09254",
+                      "type":  "ui_chart",
+                      "z":  "f88d1ae351fa23a2",
+                      "g":  "a2a1c438448f534a",
+                      "name":  "",
+                      "group":  "3965a4c6ede4e258",
+                      "order":  9,
+                      "width":  0,
+                      "height":  0,
+                      "label":  "CO2",
+                      "chartType":  "line",
+                      "legend":  "false",
+                      "xformat":  "HH:mm:ss",
+                      "interpolate":  "linear",
+                      "nodata":  "",
+                      "dot":  true,
+                      "ymin":  "0",
+                      "ymax":  "1300",
+                      "removeOlder":  1,
+                      "removeOlderPoints":  "",
+                      "removeOlderUnit":  "60",
+                      "cutout":  0,
+                      "useOneColor":  false,
+                      "useUTC":  false,
+                      "colors":  [
+                                     "#1f77b4",
+                                     "#aec7e8",
+                                     "#bb5b07",
+                                     "#2ca02c",
+                                     "#98df8a",
+                                     "#d62728",
+                                     "#ff9896",
+                                     "#9467bd",
+                                     "#c5b0d5"
+                                 ],
+                      "outputs":  1,
+                      "useDifferentColor":  false,
+                      "className":  "",
+                      "x":  1050,
+                      "y":  1160,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "e42e0540769678e4",
+                      "type":  "ui_template",
+                      "z":  "f88d1ae351fa23a2",
+                      "group":  "",
+                      "name":  "CUSTOM CSS THEM",
+                      "order":  0,
+                      "width":  0,
+                      "height":  0,
+                      "format":  "//this is a css ,  i made it using AI cause im not an expert in css or design \n\u003cstyle\u003e\n    /* Main background */\n    body.nr-dashboard-theme {\n        background-color: #F0F4F8 !important;\n        font-family: \"Segoe UI\", Arial, sans-serif;\n    }\n\n    /* Dashboard cards */\n    body.nr-dashboard-theme md-card {\n        border-radius: 16px !important;\n        border: 1px solid #E2E8F0 !important;\n        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;\n    }\n\n    /* Room titles */\n    .nr-dashboard-cardtitle {\n        font-size: 20px !important;\n        font-weight: 700 !important;\n    }\n\n    /* Active ventilation switches */\n    md-switch.md-checked .md-thumb {\n        background-color: #059669 !important;\n    }\n\n    md-switch.md-checked .md-bar {\n        background-color: #A7F3D0 !important;\n    }\n\u003c/style\u003e",
+                      "storeOutMessages":  true,
+                      "fwdInMessages":  true,
+                      "resendOnRefresh":  true,
+                      "templateScope":  "global",
+                      "className":  "",
+                      "x":  1980,
+                      "y":  1280,
+                      "wires":  [
+                                    [
+
+                                    ]
+                                ]
+                  },
+                  {
+                      "id":  "12635b852e5a1d66",
+                      "type":  "mqtt-broker",
+                      "name":  "",
+                      "broker":  "broker",
+                      "port":  1883,
+                      "clientid":  "",
+                      "autoConnect":  true,
+                      "usetls":  false,
+                      "protocolVersion":  4,
+                      "keepalive":  60,
+                      "cleansession":  true,
+                      "autoUnsubscribe":  true,
+                      "birthTopic":  "",
+                      "birthQos":  "0",
+                      "birthRetain":  "false",
+                      "birthPayload":  "",
+                      "birthMsg":  {
+
+                                   },
+                      "closeTopic":  "",
+                      "closeQos":  "0",
+                      "closeRetain":  "false",
+                      "closePayload":  "",
+                      "closeMsg":  {
+
+                                   },
+                      "willTopic":  "",
+                      "willQos":  "0",
+                      "willRetain":  "false",
+                      "willPayload":  "",
+                      "willMsg":  {
+
+                                  },
+                      "userProps":  "",
+                      "sessionExpiry":  ""
+                  },
+                  {
+                      "id":  "90a33498888d6482",
+                      "type":  "ui_group",
+                      "name":  "SALLE 1",
+                      "tab":  "40d502dc644e237e",
+                      "order":  1,
+                      "disp":  true,
+                      "width":  "7",
+                      "collapse":  false,
+                      "className":  ""
+                  },
+                  {
+                      "id":  "f646fa32d4f82b6f",
+                      "type":  "postgreSQLConfig",
+                      "name":  "db first config",
+                      "host":  "db",
+                      "hostFieldType":  "str",
+                      "port":  5432,
+                      "portFieldType":  "num",
+                      "database":  "POSTGRES_DB",
+                      "databaseFieldType":  "env",
+                      "ssl":  "false",
+                      "sslFieldType":  "bool",
+                      "applicationName":  "",
+                      "applicationNameType":  "str",
+                      "max":  10,
+                      "maxFieldType":  "num",
+                      "idle":  1000,
+                      "idleFieldType":  "num",
+                      "connectionTimeout":  10000,
+                      "connectionTimeoutFieldType":  "num",
+                      "userFieldType":  "env",
+                      "userEnv":  "POSTGRES_USER",
+                      "passwordFieldType":  "env",
+                      "passwordEnv":  "POSTGRES_PASSWORD"
+                  },
+                  {
+                      "id":  "f2ecc442562c94c7",
+                      "type":  "ui_group",
+                      "name":  "SALLE 2",
+                      "tab":  "40d502dc644e237e",
+                      "order":  2,
+                      "disp":  true,
+                      "width":  "7",
+                      "collapse":  false,
+                      "className":  ""
+                  },
+                  {
+                      "id":  "3965a4c6ede4e258",
+                      "type":  "ui_group",
+                      "name":  "SALLE 3",
+                      "tab":  "40d502dc644e237e",
+                      "order":  3,
+                      "disp":  true,
+                      "width":  "7",
+                      "collapse":  false,
+                      "className":  ""
+                  },
+                  {
+                      "id":  "40d502dc644e237e",
+                      "type":  "ui_tab",
+                      "name":  "ANALYSES AND  CONTROLES",
+                      "icon":  "dashboard",
+                      "order":  1,
+                      "disabled":  false,
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "e81f05c980a49035",
+                      "type":  "global-config",
+                      "env":  [
+
+                              ],
+                      "modules":  {
+                                      "node-red-dashboard":  "3.6.6",
+                                      "node-red-contrib-postgresql":  "0.16.2"
+                                  }
+                  }
+              ],
+    "Count":  64
+}
