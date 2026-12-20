@@ -356,9 +356,4 @@ Perspectives :
 
 ## Licence
 
-<<<<<<< HEAD
-Projet pédagogique. Aucune licence de redistribution publique n’a été spécifiée pour le moment.
-
-=======
 Projet pédagogique. Aucune licence de redistribution publique n’a été spécifiée.
->>>>>>> 3thbranch
