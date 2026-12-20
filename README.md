@@ -356,4 +356,4 @@ Perspectives :
 
 ## Licence
 
-Projet pédagogique. Aucune licence de redistribution publique n’a été spécifiée.
+Projet pédagogique. Aucune licence de redistribution publique n’a été spécifiée pour le moment.
