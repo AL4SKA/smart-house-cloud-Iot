@@ -1,1 +1,14 @@
+# Secrets
 .env
+flows_cred.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary files
+*.bak
+*~
+
+# demonstration video
+demonstration.mp4
