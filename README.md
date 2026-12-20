@@ -27,21 +27,23 @@ Aucun capteur physique ni compte Cloud payant n’est nécessaire. Les valeurs m
 - Authentification distincte de l’éditeur Node-RED et du tableau de bord.
 - Image Docker Node-RED personnalisée avec modules et fichiers de configuration intégrés.
 
-## Architecture 
-flowchart LR
-    S["Objets simulés<br/>Python · 3 salles"]
-    M["Mosquitto<br/>Broker MQTT"]
-    N["Node-RED<br/>Validation et régulation"]
-    P[("PostgreSQL<br/>Historique")]
-    D["Dashboard<br/>Supervision et commande"]
+## Architecture
 
-    S -->|Mesures JSON| M
-    M -->|Mesures| N
-    N -->|Consignes ON/OFF| M
-    M -->|Commandes| S
-    N -->|INSERT SQL| P
-    N -->|Indicateurs| D
-    D -->|Mode manuel| N
+```mermaid
+flowchart LR
+    S["Capteurs simules - Python - 3 salles"];
+    M["Mosquitto - Broker MQTT"];
+    N["Node-RED - Validation et regulation"];
+    P[("PostgreSQL - Historique")];
+    D["Dashboard - Supervision et commande"];
+
+    S -->|Mesures JSON| M;
+    M -->|Mesures| N;
+    N -->|Consignes ON/OFF| M;
+    M -->|Commandes| S;
+    N -->|INSERT SQL| P;
+    N -->|Indicateurs| D;
+    D -->|Mode manuel| N;
 ```
 
 Le prototype utilise quatre services Docker Compose. La validation et le traitement sont réalisés dans Node-RED ; une passerelle Edge indépendante constitue une perspective d’amélioration.
@@ -354,4 +356,4 @@ Perspectives :
 
 ## Licence
 
-Projet pédagogique. Aucune licence de redistribution publique n’a été spécifiée pour le moment.
+Projet pédagogique. Aucune licence de redistribution publique n’a été spécifiée.
