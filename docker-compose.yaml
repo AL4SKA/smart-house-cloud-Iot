@@ -37,7 +37,9 @@ services:
     restart: unless-stopped
 
   nodered:
-    image: nodered/node-red:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.nodered
     container_name: nodered
     env_file: .env
     ports:

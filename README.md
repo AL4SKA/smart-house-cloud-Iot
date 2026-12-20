@@ -27,9 +27,7 @@ Aucun capteur physique ni compte Cloud payant n’est nécessaire. Les valeurs m
 - Authentification distincte de l’éditeur Node-RED et du tableau de bord.
 - Image Docker Node-RED personnalisée avec modules et fichiers de configuration intégrés.
 
-## Architecture
-
-```mermaid
+## Architecture 
 flowchart LR
     S["Objets simulés<br/>Python · 3 salles"]
     M["Mosquitto<br/>Broker MQTT"]
